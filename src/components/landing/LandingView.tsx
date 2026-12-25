@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
   BookOpen,
   Brain,
   Check,
   ChevronDown,
   Clock,
+  Download,
   Eye,
   GitCompareArrows,
   Hand,
@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { KONTEN_LANDING } from '@/data/landing';
 import { trackKlikMulaiKuis, type PosisiCta } from '@/lib/pixel';
-import { buildQuizUrl, captureUtmFromWindow, getQuizAppBaseUrl } from '@/lib/utm';
+import { buildApkDownloadUrl, captureUtmFromWindow } from '@/lib/utm';
 
 const STYLE_CARD_STYLES = {
   visual: {
@@ -43,7 +43,10 @@ const STYLE_CARD_STYLES = {
 } as const;
 
 export function LandingView() {
-  const [quizUrl, setQuizUrl] = useState(getQuizAppBaseUrl);
+  const downloadUrl = buildApkDownloadUrl();
+  const isLocalDownload = downloadUrl.startsWith('/');
+  const downloadAttr = isLocalDownload ? 'BelajarPas.apk' : undefined;
+
   const [heroVisible, setHeroVisible] = useState(true);
   const [closingVisible, setClosingVisible] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -52,8 +55,7 @@ export function LandingView() {
   const closingRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const stored = captureUtmFromWindow();
-    setQuizUrl(buildQuizUrl(stored));
+    captureUtmFromWindow();
   }, []);
 
   useEffect(() => {
@@ -109,11 +111,13 @@ export function LandingView() {
             <span>BelajarPas</span>
           </Link>
           <a
-            href={quizUrl}
+            href={downloadUrl}
+            download={downloadAttr}
             onClick={() => handleCtaClick('hero')}
             className="hidden min-h-[44px] items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-hover md:inline-flex"
           >
-            Mulai Kuis
+            <Download className="h-4 w-4" />
+            <span>Download .apk</span>
           </a>
         </div>
       </header>
@@ -124,7 +128,7 @@ export function LandingView() {
           <div className="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-10 px-5 py-7 md:grid-cols-12 md:gap-12 md:px-8 md:py-16">
             <div className="md:col-span-7">
               <span className="inline-flex items-center rounded-full border border-visual-border bg-brand-soft px-3 py-1 text-xs font-bold text-brand">
-                Kuis Gaya Belajar VAK
+                Kuis Gaya Belajar VAK · Android
               </span>
               <h1 className="mt-4 text-[28px] font-extrabold leading-[1.18] tracking-tight text-slate-900 md:text-[42px]">
                 {KONTEN_LANDING.hero.judul}
@@ -134,12 +138,13 @@ export function LandingView() {
               </p>
               <div className="mt-5 md:mt-7">
                 <a
-                  href={quizUrl}
+                  href={downloadUrl}
+                  download={downloadAttr}
                   onClick={() => handleCtaClick('hero')}
                   className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-7 py-3.5 text-base font-bold text-white transition hover:bg-brand-hover md:w-auto"
                 >
+                  <Download className="h-5 w-5" />
                   <span>{KONTEN_LANDING.hero.cta}</span>
-                  <ArrowRight className="h-5 w-5" />
                 </a>
                 <p className="mt-2.5 text-center text-xs font-semibold text-slate-500 md:text-left">
                   {KONTEN_LANDING.hero.catatan}
@@ -254,12 +259,13 @@ export function LandingView() {
             </div>
             <div className="mt-7 flex justify-center">
               <a
-                href={quizUrl}
+                href={downloadUrl}
+                download={downloadAttr}
                 onClick={() => handleCtaClick('cara_kerja')}
                 className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-7 py-3 text-base font-bold text-white transition hover:bg-brand-hover md:w-auto"
               >
+                <Download className="h-5 w-5" />
                 <span>{KONTEN_LANDING.caraKerja.cta}</span>
-                <ArrowRight className="h-5 w-5" />
               </a>
             </div>
           </div>
@@ -351,16 +357,17 @@ export function LandingView() {
               {KONTEN_LANDING.penutup.judul}
             </h2>
             <p className="mt-2.5 text-base text-blue-100">
-              8 soal singkat · gratis · hasil dan 4 tips langsung tampil.
+              8 soal singkat · gratis · aplikasi Android tanpa login & tanpa database.
             </p>
             <div className="mt-6">
               <a
-                href={quizUrl}
+                href={downloadUrl}
+                download={downloadAttr}
                 onClick={() => handleCtaClick('penutup')}
                 className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-white px-7 py-3.5 text-base font-bold text-brand transition hover:bg-blue-50 md:w-auto"
               >
+                <Download className="h-5 w-5" />
                 <span>{KONTEN_LANDING.penutup.cta}</span>
-                <ArrowRight className="h-5 w-5" />
               </a>
             </div>
           </div>
@@ -395,12 +402,13 @@ export function LandingView() {
         }`}
       >
         <a
-          href={quizUrl}
+          href={downloadUrl}
+          download={downloadAttr}
           onClick={() => handleCtaClick('lengket')}
           className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand px-6 text-base font-bold text-white transition hover:bg-brand-hover"
         >
+          <Download className="h-5 w-5" />
           <span>{KONTEN_LANDING.hero.cta}</span>
-          <ArrowRight className="h-5 w-5" />
         </a>
       </div>
 
@@ -428,7 +436,7 @@ export function LandingView() {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               BelajarPas adalah produk fiktif untuk tes praktik. Nama dan email
-              yang kamu isi di formulir kuis hanya diproses sementara di browser
+              yang kamu isi di formulir kuis hanya diproses sementara di perangkat
               untuk menyapa namamu di halaman hasil, tidak dikirim ke server mana
               pun, dan tidak dikirim ke Meta Pixel. Tidak ada basis data maupun
               penyimpanan riwayat kuis.

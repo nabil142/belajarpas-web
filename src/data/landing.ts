@@ -22,8 +22,8 @@ export const KONTEN_LANDING = {
     judul: 'Belajar lama tapi nggak nempel? Mungkin caranya yang belum pas.',
     subjudul:
       'Kenali gaya belajarmu (visual, auditori, atau kinestetik) lewat 8 soal singkat. Gratis, ±2 menit, langsung dapat tips.',
-    cta: 'Mulai Kuis Gratis',
-    catatan: 'Tanpa daftar akun',
+    cta: 'Download Aplikasi Gratis (.apk)',
+    catatan: 'Gratis · Tanpa daftar akun · Android (.apk)',
   },
   masalah: {
     judul: 'Pernah ngerasa begini?',
@@ -47,8 +47,9 @@ export const KONTEN_LANDING = {
     langkah: [
       {
         nomor: 1,
-        judul: 'Jawab 8 soal ringan',
-        deskripsi: 'Pilih opsi yang paling dekat dengan kebiasaanmu sehari-hari.',
+        judul: 'Download & buka aplikasi',
+        deskripsi:
+          'Install BelajarPas (.apk) di HP Android, lalu jawab 8 soal ringan.',
       },
       {
         nomor: 2,
@@ -61,7 +62,7 @@ export const KONTEN_LANDING = {
         deskripsi: 'Langsung dapat gaya belajar dominan, grafik skor, dan 4 tips.',
       },
     ] satisfies LangkahLanding[],
-    cta: 'Mulai Kuis Gratis',
+    cta: 'Download Aplikasi Gratis (.apk)',
   },
   tigaGaya: {
     judul: 'Tiga gaya belajar',
@@ -93,7 +94,7 @@ export const KONTEN_LANDING = {
     {
       pertanyaan: 'Gratis?',
       jawaban:
-        'Ya, kuis BelajarPas sepenuhnya gratis tanpa biaya atau pendaftaran akun.',
+        'Ya, aplikasi kuis BelajarPas sepenuhnya gratis tanpa biaya atau pendaftaran akun.',
     },
     {
       pertanyaan: 'Berapa lama?',
@@ -102,7 +103,7 @@ export const KONTEN_LANDING = {
     {
       pertanyaan: 'Dataku disimpan?',
       jawaban:
-        'Tidak, isian nama dan email hanya contoh di sisi browser dan tidak dikirim ke server.',
+        'Tidak, isian nama dan email hanya contoh di perangkatmu dan tidak dikirim ke server.',
     },
     {
       pertanyaan: 'Hasilnya pasti benar?',
@@ -116,7 +117,7 @@ export const KONTEN_LANDING = {
   ] satisfies ItemFaq[],
   penutup: {
     judul: 'Siap kenal cara belajarmu?',
-    cta: 'Mulai Kuis Sekarang',
+    cta: 'Download BelajarPas Sekarang',
   },
   footer: {
     label: 'BelajarPas · produk fiktif untuk tes praktik',

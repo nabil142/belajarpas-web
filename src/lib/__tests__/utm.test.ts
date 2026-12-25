@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
-  buildQuizUrl,
+  DEFAULT_APK_DOWNLOAD_URL,
+  buildApkDownloadUrl,
   captureUtmFromWindow,
   extractUtmParams,
 } from '@/lib/utm';
@@ -27,7 +28,13 @@ class MemoryStorage implements Storage {
   }
 }
 
-describe('utm (PRD B6)', () => {
+describe('utm & APK download URL (PRD B6)', () => {
+  const originalEnv = process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL;
+
+  afterEach(() => {
+    process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL = originalEnv;
+  });
+
   it('extracts only non-empty utm_* params', () => {
     const res = extractUtmParams(
       '?utm_source=instagram&utm_medium=paid_social&utm_campaign=kuis_gaya_belajar&foo=bar&utm_content=',
@@ -39,26 +46,23 @@ describe('utm (PRD B6)', () => {
     });
   });
 
-  it('persists UTM in sessionStorage and forwards to Flutter quiz URL', () => {
+  it('persists UTM params in sessionStorage', () => {
     const storage = new MemoryStorage();
     const captured = captureUtmFromWindow(
       '?utm_source=instagram&utm_medium=paid_social',
       storage,
     );
-    expect(buildQuizUrl(captured, 'https://kuis.belajarpas.id/kuis')).toBe(
-      'https://kuis.belajarpas.id/kuis?utm_source=instagram&utm_medium=paid_social',
-    );
-    expect(buildQuizUrl({}, 'https://kuis.belajarpas.id/kuis')).toBe(
-      'https://kuis.belajarpas.id/kuis',
-    );
+    expect(captured).toEqual({
+      utm_source: 'instagram',
+      utm_medium: 'paid_social',
+    });
   });
 
-  it('preserves existing query params on the quiz base URL', () => {
-    expect(
-      buildQuizUrl(
-        { utm_source: 'whatsapp' },
-        'https://kuis.belajarpas.id/kuis?ref=landing',
-      ),
-    ).toBe('https://kuis.belajarpas.id/kuis?ref=landing&utm_source=whatsapp');
+  it('defaults APK download URL to bundled /downloads/belajarpas.apk', () => {
+    process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL = '';
+    expect(buildApkDownloadUrl()).toBe(DEFAULT_APK_DOWNLOAD_URL);
+    expect(buildApkDownloadUrl('https://github.com/org/repo/releases/latest/download/app.apk')).toBe(
+      'https://github.com/org/repo/releases/latest/download/app.apk',
+    );
   });
 });
