@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BookOpen,
+  Brain,
   Check,
   ChevronDown,
   Clock,
@@ -14,12 +15,11 @@ import {
   Headphones,
   Hourglass,
   ShieldCheck,
-  Brain,
   X,
 } from 'lucide-react';
 import { KONTEN_LANDING } from '@/data/landing';
 import { trackKlikMulaiKuis, type PosisiCta } from '@/lib/pixel';
-import { buildQuizHref, captureUtmFromWindow } from '@/lib/utm';
+import { buildQuizUrl, captureUtmFromWindow, getQuizAppBaseUrl } from '@/lib/utm';
 
 const STYLE_CARD_STYLES = {
   visual: {
@@ -43,7 +43,7 @@ const STYLE_CARD_STYLES = {
 } as const;
 
 export function LandingView() {
-  const [quizHref, setQuizHref] = useState('/kuis');
+  const [quizUrl, setQuizUrl] = useState(getQuizAppBaseUrl);
   const [heroVisible, setHeroVisible] = useState(true);
   const [closingVisible, setClosingVisible] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -53,7 +53,7 @@ export function LandingView() {
 
   useEffect(() => {
     const stored = captureUtmFromWindow();
-    setQuizHref(buildQuizHref(stored));
+    setQuizUrl(buildQuizUrl(stored));
   }, []);
 
   useEffect(() => {
@@ -99,19 +99,22 @@ export function LandingView() {
       {/* Top Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1040px] items-center justify-between px-5 py-3 md:px-8">
-          <Link href="/" className="flex items-center gap-2 font-extrabold text-lg tracking-tight text-slate-900">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white text-base">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-base text-white">
               B
             </span>
             <span>BelajarPas</span>
           </Link>
-          <Link
-            href={quizHref}
+          <a
+            href={quizUrl}
             onClick={() => handleCtaClick('hero')}
-            className="hidden md:inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-hover"
+            className="hidden min-h-[44px] items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-hover md:inline-flex"
           >
             Mulai Kuis
-          </Link>
+          </a>
         </div>
       </header>
 
@@ -130,14 +133,14 @@ export function LandingView() {
                 {KONTEN_LANDING.hero.subjudul}
               </p>
               <div className="mt-5 md:mt-7">
-                <Link
-                  href={quizHref}
+                <a
+                  href={quizUrl}
                   onClick={() => handleCtaClick('hero')}
                   className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-7 py-3.5 text-base font-bold text-white transition hover:bg-brand-hover md:w-auto"
                 >
                   <span>{KONTEN_LANDING.hero.cta}</span>
                   <ArrowRight className="h-5 w-5" />
-                </Link>
+                </a>
                 <p className="mt-2.5 text-center text-xs font-semibold text-slate-500 md:text-left">
                   {KONTEN_LANDING.hero.catatan}
                 </p>
@@ -250,14 +253,14 @@ export function LandingView() {
               ))}
             </div>
             <div className="mt-7 flex justify-center">
-              <Link
-                href={quizHref}
+              <a
+                href={quizUrl}
                 onClick={() => handleCtaClick('cara_kerja')}
                 className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-7 py-3 text-base font-bold text-white transition hover:bg-brand-hover md:w-auto"
               >
                 <span>{KONTEN_LANDING.caraKerja.cta}</span>
                 <ArrowRight className="h-5 w-5" />
-              </Link>
+              </a>
             </div>
           </div>
         </section>
@@ -351,14 +354,14 @@ export function LandingView() {
               8 soal singkat · gratis · hasil dan 4 tips langsung tampil.
             </p>
             <div className="mt-6">
-              <Link
-                href={quizHref}
+              <a
+                href={quizUrl}
                 onClick={() => handleCtaClick('penutup')}
                 className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-white px-7 py-3.5 text-base font-bold text-brand transition hover:bg-blue-50 md:w-auto"
               >
                 <span>{KONTEN_LANDING.penutup.cta}</span>
                 <ArrowRight className="h-5 w-5" />
-              </Link>
+              </a>
             </div>
           </div>
         </section>
@@ -391,14 +394,14 @@ export function LandingView() {
             : 'pointer-events-none translate-y-full opacity-0'
         }`}
       >
-        <Link
-          href={quizHref}
+        <a
+          href={quizUrl}
           onClick={() => handleCtaClick('lengket')}
           className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand px-6 text-base font-bold text-white transition hover:bg-brand-hover"
         >
           <span>{KONTEN_LANDING.hero.cta}</span>
           <ArrowRight className="h-5 w-5" />
-        </Link>
+        </a>
       </div>
 
       {/* Modal Kebijakan Privasi Singkat */}

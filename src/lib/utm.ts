@@ -1,4 +1,10 @@
 export const UTM_SESSION_KEY = 'belajarpas_utm_params';
+export const DEFAULT_QUIZ_APP_URL = 'https://kuis-belajarpas.vercel.app';
+
+export function getQuizAppBaseUrl(): string {
+  const raw = (process.env.NEXT_PUBLIC_QUIZ_APP_URL ?? '').trim();
+  return raw.length > 0 ? raw : DEFAULT_QUIZ_APP_URL;
+}
 
 function getSafeStorage(): Storage | null {
   if (typeof window === 'undefined') return null;
@@ -61,29 +67,31 @@ export function getStoredUtmParams(
   }
 }
 
-export function buildQuizHref(utmParams?: Record<string, string>): string {
+/**
+ * Builds the destination URL to the Flutter Quiz App, preserving any active
+ * `utm_*` parameters (and any existing query parameters on the base URL).
+ */
+export function buildQuizUrl(
+  utmParams?: Record<string, string>,
+  baseUrlOverride?: string,
+): string {
+  const baseUrl = (baseUrlOverride ?? getQuizAppBaseUrl()).trim();
   const params = utmParams ?? getStoredUtmParams();
   const entries = Object.entries(params).filter(
     ([key, val]) => key.startsWith('utm_') && val.trim().length > 0,
   );
-  if (entries.length === 0) return '/kuis';
-  const query = new URLSearchParams(entries).toString();
-  return `/kuis?${query}`;
-}
 
-export function buildWhatsAppShareText(
-  gayaLabel: string,
-  quizBaseUrl: string,
-): string {
-  const cleanBase = quizBaseUrl.split('?')[0];
-  const tautan = `${cleanBase}?utm_source=whatsapp&utm_medium=share&utm_campaign=kuis_gaya_belajar`;
-  return `Aku baru tahu gaya belajarku: ${gayaLabel}! Coba cek punyamu di BelajarPas: ${tautan}`;
-}
+  if (entries.length === 0) return baseUrl;
 
-export function buildWhatsAppShareUrl(
-  gayaLabel: string,
-  quizBaseUrl: string,
-): string {
-  const text = buildWhatsAppShareText(gayaLabel, quizBaseUrl);
-  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+  try {
+    const url = new URL(baseUrl);
+    for (const [key, val] of entries) {
+      url.searchParams.set(key, val);
+    }
+    return url.toString();
+  } catch {
+    const query = new URLSearchParams(entries).toString();
+    const separator = baseUrl.includes('?') ? '&' : '?';
+    return `${baseUrl}${separator}${query}`;
+  }
 }

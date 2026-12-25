@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildQuizHref,
-  buildWhatsAppShareText,
-  buildWhatsAppShareUrl,
+  buildQuizUrl,
   captureUtmFromWindow,
   extractUtmParams,
 } from '@/lib/utm';
@@ -29,7 +27,7 @@ class MemoryStorage implements Storage {
   }
 }
 
-describe('utm (FR-11 & FR-13)', () => {
+describe('utm (PRD B6)', () => {
   it('extracts only non-empty utm_* params', () => {
     const res = extractUtmParams(
       '?utm_source=instagram&utm_medium=paid_social&utm_campaign=kuis_gaya_belajar&foo=bar&utm_content=',
@@ -41,30 +39,26 @@ describe('utm (FR-11 & FR-13)', () => {
     });
   });
 
-  it('persists UTM in sessionStorage and builds /kuis href', () => {
+  it('persists UTM in sessionStorage and forwards to Flutter quiz URL', () => {
     const storage = new MemoryStorage();
     const captured = captureUtmFromWindow(
       '?utm_source=instagram&utm_medium=paid_social',
       storage,
     );
-    expect(buildQuizHref(captured)).toBe(
-      '/kuis?utm_source=instagram&utm_medium=paid_social',
+    expect(buildQuizUrl(captured, 'https://kuis.belajarpas.id/kuis')).toBe(
+      'https://kuis.belajarpas.id/kuis?utm_source=instagram&utm_medium=paid_social',
     );
-    expect(buildQuizHref({})).toBe('/kuis');
+    expect(buildQuizUrl({}, 'https://kuis.belajarpas.id/kuis')).toBe(
+      'https://kuis.belajarpas.id/kuis',
+    );
   });
 
-  it('builds exact PRD A10 WhatsApp share text and URL', () => {
-    const text = buildWhatsAppShareText(
-      'Visual',
-      'https://www.contoh-belajarpas.id/kuis',
-    );
-    expect(text).toBe(
-      'Aku baru tahu gaya belajarku: Visual! Coba cek punyamu di BelajarPas: https://www.contoh-belajarpas.id/kuis?utm_source=whatsapp&utm_medium=share&utm_campaign=kuis_gaya_belajar',
-    );
-    const url = buildWhatsAppShareUrl(
-      'Visual',
-      'https://www.contoh-belajarpas.id/kuis',
-    );
-    expect(url.startsWith('https://wa.me/?text=')).toBe(true);
+  it('preserves existing query params on the quiz base URL', () => {
+    expect(
+      buildQuizUrl(
+        { utm_source: 'whatsapp' },
+        'https://kuis.belajarpas.id/kuis?ref=landing',
+      ),
+    ).toBe('https://kuis.belajarpas.id/kuis?ref=landing&utm_source=whatsapp');
   });
 });

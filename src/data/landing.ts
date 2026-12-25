@@ -1,4 +1,4 @@
-import type { GayaBelajar } from '@/data/soal';
+export type GayaBelajar = 'visual' | 'auditori' | 'kinestetik';
 
 export interface LangkahLanding {
   nomor: number;
