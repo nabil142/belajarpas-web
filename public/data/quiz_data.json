@@ -1,0 +1,207 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "question": "Waktu guru atau dosen menjelaskan materi baru, kamu paling cepat paham kalau…",
+      "options": [
+        {
+          "id": "q1_v",
+          "style": "visual",
+          "text": "Ada gambar, diagram, atau slide yang bisa dilihat"
+        },
+        {
+          "id": "q1_a",
+          "style": "auditori",
+          "text": "Penjelasannya jelas dan bisa langsung tanya-jawab"
+        },
+        {
+          "id": "q1_k",
+          "style": "kinestetik",
+          "text": "Langsung dicontohkan, lalu kamu coba sendiri"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "question": "Menjelang ujian, cara belajarmu biasanya…",
+      "options": [
+        {
+          "id": "q2_v",
+          "style": "visual",
+          "text": "Bikin catatan berwarna, mind map, atau stabilo"
+        },
+        {
+          "id": "q2_a",
+          "style": "auditori",
+          "text": "Baca materi dengan suara keras atau dengar rekaman penjelasan"
+        },
+        {
+          "id": "q2_k",
+          "style": "kinestetik",
+          "text": "Kerjakan banyak latihan soal sambil sesekali bergerak"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "question": "Kalau harus menghafal rumus atau istilah, kamu…",
+      "options": [
+        {
+          "id": "q3_v",
+          "style": "visual",
+          "text": "Membayangkan bentuk tulisannya di kepala"
+        },
+        {
+          "id": "q3_a",
+          "style": "auditori",
+          "text": "Mengucapkannya berulang atau bikin jembatan keledai berirama"
+        },
+        {
+          "id": "q3_k",
+          "style": "kinestetik",
+          "text": "Menuliskannya berkali-kali sampai hafal"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "question": "Kamu baru beli barang yang harus dirakit. Langkah pertamamu…",
+      "options": [
+        {
+          "id": "q4_v",
+          "style": "visual",
+          "text": "Lihat gambar panduan langkah demi langkah"
+        },
+        {
+          "id": "q4_a",
+          "style": "auditori",
+          "text": "Minta orang lain menjelaskan caranya"
+        },
+        {
+          "id": "q4_k",
+          "style": "kinestetik",
+          "text": "Langsung coba rakit, sambil cari tahu sendiri"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "question": "Saat kelas mulai membosankan, kamu cenderung…",
+      "options": [
+        {
+          "id": "q5_v",
+          "style": "visual",
+          "text": "Mencorat-coret buku atau memperhatikan sekeliling"
+        },
+        {
+          "id": "q5_a",
+          "style": "auditori",
+          "text": "Mengobrol pelan atau bersenandung dalam hati"
+        },
+        {
+          "id": "q5_k",
+          "style": "kinestetik",
+          "text": "Menggerakkan kaki atau memainkan pulpen"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "question": "Pergi ke tempat yang belum pernah kamu datangi, kamu lebih suka…",
+      "options": [
+        {
+          "id": "q6_v",
+          "style": "visual",
+          "text": "Melihat peta atau rute di layar"
+        },
+        {
+          "id": "q6_a",
+          "style": "auditori",
+          "text": "Mendengar arahan suara atau bertanya ke orang"
+        },
+        {
+          "id": "q6_k",
+          "style": "kinestetik",
+          "text": "Jalan saja dulu, nanti juga hafal jalannya"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "question": "Tugas kelompok yang paling kamu nikmati…",
+      "options": [
+        {
+          "id": "q7_v",
+          "style": "visual",
+          "text": "Mendesain poster, infografis, atau slide"
+        },
+        {
+          "id": "q7_a",
+          "style": "auditori",
+          "text": "Diskusi dan presentasi lisan"
+        },
+        {
+          "id": "q7_k",
+          "style": "kinestetik",
+          "text": "Praktikum, simulasi, atau bermain peran"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "question": "Mengingat liburan terakhir, yang paling terbayang…",
+      "options": [
+        {
+          "id": "q8_v",
+          "style": "visual",
+          "text": "Pemandangan dan warna-warnanya"
+        },
+        {
+          "id": "q8_a",
+          "style": "auditori",
+          "text": "Suara, obrolan, atau lagu yang diputar"
+        },
+        {
+          "id": "q8_k",
+          "style": "kinestetik",
+          "text": "Kegiatan yang kamu lakukan dan rasanya"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "style": "visual",
+      "tagline": "Kamu paling mudah belajar lewat apa yang kamu lihat.",
+      "description": "Kamu cepat menangkap materi yang punya gambar, warna, dan susunan rapi.",
+      "tips": [
+        "Ubah catatan panjang jadi mind map atau tabel ringkas.",
+        "Pakai 2–3 warna stabilo dengan arti tetap, misalnya kuning untuk definisi dan hijau untuk contoh.",
+        "Saat menonton video materi, jeda tiap beberapa menit dan gambar ulang poin pentingnya.",
+        "Tempel ringkasan rumus di tempat yang sering kamu lihat."
+      ]
+    },
+    {
+      "style": "auditori",
+      "tagline": "Kamu paling mudah belajar lewat apa yang kamu dengar.",
+      "description": "Kamu cepat paham lewat penjelasan lisan, diskusi, dan irama.",
+      "tips": [
+        "Jelaskan ulang materi dengan suaramu sendiri, seolah sedang mengajari teman.",
+        "Rekam ringkasan materi di HP, dengarkan lagi saat perjalanan.",
+        "Ikut atau bentuk kelompok diskusi kecil sebelum ujian.",
+        "Buat jembatan keledai atau lagu pendek untuk hafalan."
+      ]
+    },
+    {
+      "style": "kinestetik",
+      "tagline": "Kamu paling mudah belajar lewat gerak dan praktik.",
+      "description": "Kamu cepat paham setelah mencoba langsung.",
+      "tips": [
+        "Belajar dalam sesi pendek, misalnya 25 menit fokus lalu 5 menit bergerak.",
+        "Perbanyak latihan soal dan praktik dibanding membaca ulang.",
+        "Pakai flashcard fisik yang bisa kamu pegang dan urutkan.",
+        "Tulis ulang poin penting dengan tangan, jangan hanya membaca."
+      ]
+    }
+  ]
+}
